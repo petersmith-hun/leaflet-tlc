@@ -1,7 +1,7 @@
 import assert from "node:assert";
 import * as fsp from "node:fs/promises";
 import { Observable, Subscriber } from "rxjs";
-import Listener from ".";
+import Listener from "@app/pipeline/listener";
 
 /**
  * Listener implementation to collect logs from plain text log file. On a successful read, it emits a slice of data as
