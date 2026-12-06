@@ -1,7 +1,9 @@
-/** @type {import('ts-jest').JestConfigWithTsJest} */
-module.exports = {
-  preset: "ts-jest",
+import { defineConfig } from 'jest';
+
+export default defineConfig({
+  preset: "ts-jest/presets/default-esm",
   testEnvironment: "node",
+  extensionsToTreatAsEsm: [".ts"],
   collectCoverage: true,
   collectCoverageFrom: [
     "src/tlc/**/*.ts",
@@ -13,4 +15,13 @@ module.exports = {
     '@app/(.*)': '<rootDir>/src/tlc/$1',
     '@test/(.*)': '<rootDir>/test/$1'
   },
-};
+  transform: {
+    "^.+\\.tsx?$": [
+      "ts-jest",
+      {
+        useESM: true,
+        tsconfig: "test/tsconfig.json"
+      }
+    ]
+  },
+});

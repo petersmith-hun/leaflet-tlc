@@ -1,9 +1,13 @@
 {
   "compilerOptions": {
-    "target": "es2016",
+    "types": ["node"],
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "module": "commonjs",
     "outDir": "./dist",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
@@ -12,13 +16,15 @@
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "removeComments": true,
+    "ignoreDeprecations": "6.0",
     "baseUrl": "./",
     "paths": {
       "@app/*": [
-        "src/tlc/*"
+        "src/tlc/*.ts",
+        "src/tlc/*/index.ts"
       ],
       "@test/*": [
-        "test/*"
+        "test/*.ts"
       ],
       "@package": [
         "package.json"
@@ -27,9 +33,6 @@
         "build-time.json"
       ]
     }
-  },
-  "ts-node": {
-    "require": ["tsconfig-paths/register"]
   },
   "include": [
     "src/**/*",
