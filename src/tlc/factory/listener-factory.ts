@@ -31,11 +31,11 @@ export class ListenerFactory {
 
     private initListenerMap(dockerLogsApiListenerFactory: DockerLogsApiListenerFactory): ListenerMap {
 
-        // @ts-ignore
         return new Map([
             [ListenerType.DOCKER, async pipelineConfig =>
                 await dockerLogsApiListenerFactory.createListeners(pipelineConfig)],
             [ListenerType.FILE, pipelineConfig =>
+                // @ts-ignore
                 [new FileListener((pipelineConfig.listenerConfig as FileListenerConfig).sourceFilePath)]]
         ]);
     }

@@ -82,7 +82,7 @@ export default class CustomToTLPMapper implements Mapper<object, TLPLogMessage> 
     private applyPath<T>(inputData: object, path?: string): T | undefined {
 
         return path
-            ? JSONPath({json: inputData, path: path, wrap: false})
+            ? JSONPath({json: inputData, path: path, wrap: false}) as T
             : undefined
     }
 }

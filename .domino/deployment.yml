@@ -14,7 +14,7 @@ domino:
         args:
           network-mode: host
           environment:
-            NODE_OPTIONS: --max_old_space_size=64
+            NODE_OPTIONS: --max_old_space_size=92
             NODE_ENV: tlc_production
             NODE_CONFIG_DIR: /opt/tlc
           volumes:
