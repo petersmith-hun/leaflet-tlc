@@ -76,7 +76,7 @@ jobs:
             case $CIRCLE_BRANCH in
               master) echo 'export BUILD_NUMBER="rc.<< pipeline.number >>"' >> $BASH_ENV ;;
               deploy) echo 'export BUILD_NUMBER=$((`git fetch --tags && git tag --sort=-taggerdate | grep release | sed -E "<< pipeline.parameters.release_tag_pattern >>" | sort -nr | head -n 1` + 1))' >> $BASH_ENV ;;
-              *) echo 'export BUILD_NUMBER="snapshot"' >> $BASH_ENV ;;
+              *) echo 'export BUILD_NUMBER="snapshot.<< pipeline.number >>"' >> $BASH_ENV ;;
             esac
             source $BASH_ENV
             echo "Determined BUILD_NUMBER=$BUILD_NUMBER"
@@ -197,6 +197,7 @@ workflows:
             branches:
               only:
                 - master
+                - /feature\/.*/
           post-steps:
             - jira/notify:
                 pipeline_id: << pipeline.id >>

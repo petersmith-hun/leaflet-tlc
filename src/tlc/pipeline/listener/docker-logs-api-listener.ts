@@ -25,7 +25,10 @@ export default class DockerLogsApiListener implements Listener<Uint8Array> {
         return new Observable(subscriber => {
             this.initListener()
                 .then(logStream => logStream.data
-                    .on("data", (line: any) => subscriber.next(line))
+                    .on("data", (line: any) => {
+                        console.log(`Received log line: ${line}`);
+                        subscriber.next(line);
+                    })
                     .on("end", () => subscriber.complete())
                 )
                 .catch(reason => {
