@@ -30,7 +30,7 @@ export default class JoiningJsonParser implements Parser<string, object> {
                         try {
                             subscriber.next(JSON.parse(value));
                         } catch (error) {
-                            log.warn("Log message could not be parsed as JSON");
+                            log.warn(`Log message could not be parsed as JSON: ${value}: ${String(error)}`);
                         }
                     });
                 this.buffer = [];
