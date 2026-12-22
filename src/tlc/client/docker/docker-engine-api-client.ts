@@ -5,8 +5,8 @@ import { ContainerDefinition } from "@app/client/docker";
 import { configurationProvider, ConfigurationProvider } from "@app/config/configuration-provider";
 
 enum DockerEnginePath {
-    CONTAINERS = "/v1.41/containers/json?all=true",
-    CONTAINER_LOGS = "/v1.41/containers/{id}/logs?stdout=true&follow=true&since={since}"
+    CONTAINERS = "/v1.44/containers/json?all=true",
+    CONTAINER_LOGS = "/v1.44/containers/{id}/logs?stdout=true&follow=true&since={since}"
 }
 
 /**

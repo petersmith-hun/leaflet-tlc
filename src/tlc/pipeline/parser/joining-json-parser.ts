@@ -3,6 +3,7 @@ import Parser from "@app/pipeline/parser";
 import log from "@app/util/simple-logger";
 
 const newLineCharacter = "\n";
+const openingCurlyBracketCharacter = "{";
 
 /**
  * Parser implementation that can convert multiple corresponding string objects into a single JSON document. This behavior
@@ -26,6 +27,10 @@ export default class JoiningJsonParser implements Parser<string, object> {
                 this.buffer.join("")
                     .trim()
                     .split(newLineCharacter)
+                    // below is a temporary fix for the JSON parsing issue caused by the unexpected additional Docker stdout headers
+                    .map(value => value.startsWith(openingCurlyBracketCharacter)
+                        ? value
+                        : value.substring(value.indexOf(openingCurlyBracketCharacter)))
                     .forEach(value => {
                         try {
                             subscriber.next(JSON.parse(value));
