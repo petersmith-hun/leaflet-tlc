@@ -73,7 +73,7 @@ describe("Unit tests for DockerEngineApiClient", () => {
                 socketPath: socketPath,
                 baseURL: baseURL,
                 method: "get",
-                url: "/v1.41/containers/json?all=true",
+                url: "/v1.44/containers/json?all=true",
                 responseType: "json",
                 headers: {
                     Host: null,
@@ -127,7 +127,7 @@ describe("Unit tests for DockerEngineApiClient", () => {
                 socketPath: socketPath,
                 baseURL: baseURL,
                 method: "get",
-                url: "/v1.41/containers/container-1234abcd/logs?stdout=true&follow=true&since=1685565585",
+                url: "/v1.44/containers/container-1234abcd/logs?stdout=true&follow=true&since=1685565585",
                 responseType: "stream",
                 headers: {
                     Host: null,
