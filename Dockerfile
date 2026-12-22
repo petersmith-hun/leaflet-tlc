@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:26-alpine
 
 ARG APP_USER=node
 ARG APP_HOME=/opt/tlc
